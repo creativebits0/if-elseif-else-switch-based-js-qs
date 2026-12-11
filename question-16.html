@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16. Electricity Power Failure Management</title>
+</head>
+
+<body>
+
+    <script>
+        // 16. Electricity Power Failure Management
+        console.log("16. Electricity Power Failure Management");
+        console.log("============================================");
+        console.log("");
+
+        let faultType = "cable"; // cable, meter
+        let noOfAffectedCustomers = 57;
+        let hospitalAffected = false;
+        let backupPowerAvailable = false;
+        let technicianAvailable = true;
+
+        // priority 1st => hospital , 2nd => no.of customer > 50
+        if (hospitalAffected) {
+            console.log("Highest Priority: Hospital is affected.");
+        }
+        else if (noOfAffectedCustomers >= 50) {
+            console.log("High Priority: A large number of customers are affected.");
+        }
+        else {
+            console.log("Normal Priority.");
+        }
+
+        // backup power
+        if (backupPowerAvailable) {
+            console.log("Provide a temporary power supply.");
+        }
+        else {
+            console.log("No backup power available. Arrange alternative supply.");
+        }
+
+        // technician availability
+        if (technicianAvailable) {
+
+            if (faultType === "transformer") {
+                console.log("Requires a specialist technician.");
+            }
+            else if (faultType === "cable") {
+                console.log("Requires a cable repair team.");
+            }
+            else if (faultType === "meter") {
+                console.log("Requires a meter technician.");
+            }
+            else {
+                console.log("Invalid fault type.");
+            }
+
+        }
+        else {
+            console.log("Create a maintenance request.");
+        }
+
+    </script>
+</body>
+
+</html>

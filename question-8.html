@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. Vehicle Insurance Renewal</title>
+</head>
+
+<body>
+
+    <script>
+        // 8. Vehicle Insurance Renewal
+
+        console.log("8. Vehicle Insurance Renewal");
+        console.log("============================================");
+        console.log("");
+
+        let vehicleAge = 11;
+        let previousAccident = true;
+        let prevAccidentAmount = 0;
+        let noClaimBonus = true;
+        let discount = 0;
+        let documentsValid = true;
+        let basePremiumm = 0;
+        let finalPremium = 0;
+
+        if (documentsValid) {
+            // base premium
+            if (vehicleAge < 5) {
+                basePremiumm = 10000;
+            }
+            else if (vehicleAge < 10) {
+                basePremiumm = 15000;
+            }
+            else {
+                basePremiumm = 20000;
+            }
+            // previous accident charge
+            if (previousAccident) {
+                prevAccidentAmount = basePremiumm * 0.15;
+            }
+            else {
+                prevAccidentAmount = 0;
+            }
+            //noclaim discount
+            if(noClaimBonus){
+                discount = basePremiumm * 0.1;
+            }
+            else{
+                discount = 0;
+            }
+            finalPremium = basePremiumm + prevAccidentAmount - discount;
+            console.log("Base Premium Amount             :  Rs. " + basePremiumm.toFixed(2));
+            console.log("Added accidental amount (15%)   :  Rs. " + prevAccidentAmount.toFixed(2));
+            console.log("No claim discount (10%)         :  Rs. " + discount.toFixed(2));
+            console.log("Final Premium Amount            :  Rs. " + finalPremium.toFixed(2));
+
+        }
+        else {
+            console.log("Required documents have expired. The renewal is rejected.")
+        }
+    </script>
+</body>
+
+</html>

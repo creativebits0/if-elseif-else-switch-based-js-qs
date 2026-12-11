@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9. Gym Membership Management</title>
+</head>
+
+<body>
+
+    <script>
+        // 9. Gym Membership Management
+
+        console.log("9. Gym Membership Management");
+        console.log("============================================");
+        console.log("");
+
+        let plans = "annual";
+        let planPayment = 0;
+        let trainerService = true;
+        let trainerServiceCost = 0;
+        let lockerFacility = true;
+        let lockerFacilityCost = 0;
+        let payment = "successful";
+        let haveActiveMembership = false;
+        let finalMembershipAmount = 0;
+
+        switch (plans) {
+            case "monthly":
+                planPayment = 3000;
+                break;
+            case "quarterly":
+                planPayment = 8000;
+                break;
+            case "annual":
+                planPayment = 25000;
+                break;
+            default:
+                console.log("Invalid plan");
+        }
+
+
+
+        if (planPayment > 0) {
+
+            if (payment === "successful") {
+
+                // trainer service cost
+                if (trainerService) {
+                    trainerServiceCost = 5000;
+                }
+                else {
+                    trainerServiceCost = 0;
+                }
+
+                // locker service cost
+                if (lockerFacility) {
+                    lockerFacilityCost = 1000;
+                }
+                else {
+                    lockerFacilityCost = 0;
+                }
+
+                finalMembershipAmount = planPayment + trainerServiceCost + lockerFacilityCost;
+
+                console.log("Membership plan charge   :  Rs." + planPayment);
+                console.log("Personal trainer charge  :  Rs." + trainerServiceCost);
+                console.log("Locker facility charge   :  Rs." + lockerFacilityCost);
+                console.log("Total Membership payment :  Rs." + finalMembershipAmount);
+
+                if (haveActiveMembership) {
+                    console.log("Your membership is renewed");
+                }
+                else {
+                    console.log("Your membership plan is successfully done");
+                }
+
+            }
+            else {
+                console.log("Payment failed. Membership is not confirmed.");
+            }
+        }
+
+    </script>
+</body>
+
+</html>

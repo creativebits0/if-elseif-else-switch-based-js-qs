@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10. Warehouse Product Dispatch</title>
+</head>
+
+<body>
+
+    <script>
+        // 10. Warehouse Product Dispatch
+
+        console.log("10. Warehouse Product Dispatch");
+        console.log("============================================");
+        console.log("");
+
+        let ProductAvailable = true;
+        let qualityInspectionPass = false;
+        let packaging = "completed";
+        let deliveryAddressVerified = true;
+        let isFragile = true;
+        let fragilePackaged = false;
+
+
+        if (ProductAvailable) {
+            if (qualityInspectionPass) {
+                if (packaging === "completed") {
+                    if (deliveryAddressVerified) {
+                        if (isFragile) {
+                            if (fragilePackaged) {
+                                console.log("Dispatch Confirmed");
+                            }
+                            else {
+                                console.log("Fragile products require special packaging");
+                            }
+                        }
+                        else {
+                            console.log("Dispatch Confirmed");
+                        }
+                    }
+                    else {
+                        console.log("The delivery address must be verified");
+                    }
+                }
+                else {
+                    console.log("The packaging must be completed");
+                }
+            }
+            else {
+                console.log("The quality inspection must be passed");
+            }
+        }
+        else {
+            console.log("The product is not in stock");
+        }
+
+
+    </script>
+</body>
+
+</html>

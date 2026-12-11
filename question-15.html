@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15. School Transport Management</title>
+</head>
+
+<body>
+
+    <script>
+        // 15. School Transport Management
+
+        console.log("15. School Transport Management");
+        console.log("============================================");
+        console.log("");
+
+
+        let schoolAdmission = "active";
+        let pickupLocation = "service area";
+        let selectedRoute = "available";
+        let availableSeat = true;
+        let monthlyTransportFee = "paid";
+        let pickupPointAssigned = true;
+
+
+        if (schoolAdmission === "active") {
+            console.log("The student's school admission is active");
+
+            if (pickupLocation === "service area") {
+                console.log("The pickup location is within the service area.");
+
+                if (selectedRoute === "available"){
+                    console.log("The selected route is available.");
+
+                    if (availableSeat){
+                        console.log("The bus has an available seat.");
+
+                        if (monthlyTransportFee === "paid"){
+                            console.log("The monthly transport fee is paid.");
+
+                            if (pickupPointAssigned){
+                                console.log("A pickup point is assigned to the student.");
+                                console.log("All requirements are satisfied. Transport Registration is confirmed.");
+
+
+                            }
+                            else{
+                                console.log(" A pickup point must be assigned to the student.");
+                            }
+                        }
+                        else{
+                            console.log("The monthly transport fee must be paid.");
+                        }
+                    }
+                    else{
+                        console.log(" The bus does not have an available seat.");
+                    }
+                }
+                else{
+                    console.log(" The selected route must be available.")
+                }
+
+            }
+            else {
+                console.log(" The pickup location must be within the service area.");
+            }
+        }
+        else {
+            console.log("The student's school admission must be active.");
+        }
+    </script>
+</body>
+
+</html>

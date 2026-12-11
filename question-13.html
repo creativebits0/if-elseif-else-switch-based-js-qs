@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13. Traffic Signal Control System</title>
+</head>
+
+<body>
+
+    <script>
+        // 13. Traffic Signal Control System
+
+        console.log("13. Traffic Signal Control System");
+        console.log("============================================");
+        console.log("");
+
+
+        let signalColour = "green";
+        let emergencyVehicleStatus = false;
+        let pedestrianCrossingStatus = "inactive";
+        let trafficPoliceOverrideStatus = "inactive";
+        let vehicleAction = "";
+
+
+
+        if (emergencyVehicleStatus) {
+            vehicleAction = "prioritize emergency vehicle";
+
+        }
+        else if (trafficPoliceOverrideStatus === "active") {
+            vehicleAction = "follow traffic police";
+        }
+        else if (pedestrianCrossingStatus === "active") {
+            vehicleAction = "Pedestrian crossing status iis active . All vehicle must stop";
+        }
+        else {
+            switch (signalColour) {
+                case "red":
+                    vehicleAction = "stop";
+                    break;
+                case "yellow":
+                    vehicleAction = "prepare to stop";
+                    break;
+                case "green":
+                    vehicleAction = "move";
+                    break;
+                default:
+                    vehicleAction = "invalid signal colour";
+                    break;
+            }
+        }
+
+        console.log("Vehicle Action Status  :  " + vehicleAction);
+
+    </script>
+</body>
+
+</html>

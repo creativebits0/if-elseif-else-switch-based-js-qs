@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Courier Delivery Management</title>
+</head>
+
+<body>
+
+    <script>
+        // 4. Courier Delivery Management
+
+        console.log("4. Courier Delivery Management");
+        console.log("============================================");
+        console.log("");
+
+        let courierWeight = 12;
+        let courierCharge = 0;
+        let internationalDelivery = true;
+        let internationalDeliveryCost = 0;
+        let containsRestrictedItem = false;
+        let finalCourierCharge = 0;
+
+        if (!containsRestrictedItem) {
+            if (courierWeight <= 0) {
+                console.log("Courier Weight is invalid")
+            }
+            else {
+                if (courierWeight <= 1) {
+                    courierCharge = 200;
+                }
+                else if (courierWeight <= 5) {
+                    courierCharge = 500;
+                }
+                else if (courierWeight <= 10) {
+                    courierCharge = 1000;
+                }
+                else {
+                    courierCharge = 1500;
+                }
+
+                console.log("Courier Weight                 :  " + courierWeight + " kg");
+                console.log("Courier Cost                   :  Rs. " + courierCharge.toFixed(2));
+
+
+                if (internationalDelivery) {
+                    internationalDeliveryCost = 2000;
+                    console.log("International delivery Charge  :  Rs. " + internationalDeliveryCost.toFixed(2));
+
+                }
+                else {
+                    internationalDeliveryCost = 0;
+                }
+                finalCourierCharge = courierCharge + internationalDeliveryCost;
+                console.log("Total Courier Charge           :  Rs. " + finalCourierCharge.toFixed(2));
+
+            }
+        }
+        else {
+            console.log("YOur delivery is rejected since it contains restricted items.")
+        }
+    </script>
+</body>
+
+</html>

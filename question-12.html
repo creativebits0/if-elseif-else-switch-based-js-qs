@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12. Event Ticket Management</title>
+</head>
+
+<body>
+
+    <script>
+        // 12. Event Ticket Management
+
+        console.log("12. Event Ticket Management");
+        console.log("============================================");
+        console.log("");
+
+
+        let ticketPrice = 0;
+        let ticketCategory = "vip";
+        let silverTcketAvailableCount = 4;
+        let goldTcketAvailableCount = 4;
+        let platinumTcketAvailableCount = 14;
+        let vipTcketAvailableCount = 14;
+        let noOfPurchaseTicket = 5;
+        let age = 25;
+        let discount = 0;
+        let totalTicketPrice = 0;
+        let finalAmount = 0;
+
+
+
+        switch (ticketCategory) {
+            case "silver":
+                ticketPrice = 2000;
+                break;
+            case "gold":
+                ticketPrice = 5000;
+                break;
+            case "platinum":
+                ticketPrice = 10000;
+                break;
+            case "vip":
+                ticketPrice = 15000;
+                break;
+            default:
+                console.log("Invalid Ticket category");
+                break;
+        }
+
+
+        console.log("Selected ticket category   : " + ticketCategory);
+        console.log("Ticket Price               : Rs." + ticketPrice.toFixed(2));
+        console.log("No of Tickets              : " + noOfPurchaseTicket);
+
+
+
+        if (ticketPrice > 0) {
+            if (noOfPurchaseTicket >= 1 && noOfPurchaseTicket <= 5) {
+
+                if (ticketCategory === "silver" && silverTcketAvailableCount > 0) {
+
+                    if (silverTcketAvailableCount >= noOfPurchaseTicket) {
+                        totalTicketPrice = noOfPurchaseTicket * ticketPrice;
+                    }
+                    else {
+                        console.log("Sorry, the selected ticket is not available.")
+                    }
+                }
+                else if (ticketCategory === "gold" && goldTcketAvailableCount > 0) {
+
+                    if (goldTcketAvailableCount >= noOfPurchaseTicket) {
+                        totalTicketPrice = noOfPurchaseTicket * ticketPrice;
+                    }
+                    else {
+                        console.log("Sorry, the selected ticket is not available.")
+                    }
+                }
+                else if (ticketCategory === "platinum" && platinumTcketAvailableCount > 0) {
+
+                    if (platinumTcketAvailableCount >= noOfPurchaseTicket) {
+                        totalTicketPrice = noOfPurchaseTicket * ticketPrice;
+                    }
+                    else {
+                        console.log("Sorry, the selected ticket is not available.")
+                    }
+                }
+                else if (ticketCategory === "vip" && vipTcketAvailableCount > 0) {
+
+                    if (age >= 18) {
+                        if (vipTcketAvailableCount >= noOfPurchaseTicket) {
+                            totalTicketPrice = noOfPurchaseTicket * ticketPrice;
+                        }
+                        else {
+                            console.log("Sorry, the selected ticket is not available.")
+                        }
+                    }
+                    else {
+                        console.log(" VIP ticket customers must be at least 18 years old. ")
+                    }
+                }
+                else {
+                    console.log("The Ticket category is unavailable. ")
+                }
+
+
+                // more than 3 tickets
+
+                if (totalTicketPrice > 0) {
+                    if (noOfPurchaseTicket >= 3) {
+                        discount = totalTicketPrice * 0.05;
+
+                    }
+                    else {
+                        discount = 0;
+                    }
+
+
+                    finalAmount = totalTicketPrice - discount;
+                    console.log("Total          : Rs." + totalTicketPrice.toFixed(2));
+                    console.log("Discount       : Rs." + discount.toFixed(2));
+                    console.log("Final Amount   : Rs." + finalAmount.toFixed(2));
+                }
+
+
+            }
+            else {
+                console.log(" A customer can purchase a maximum of 5 tickets.")
+            }
+        }
+        else {
+            console.log("The selected ticket category must be invalid.")
+        }
+    </script>
+</body>
+
+</html>

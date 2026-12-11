@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7. Library Book Borrowing System</title>
+</head>
+
+<body>
+
+    <script>
+        // 7. Library Book Borrowing System
+
+        console.log("7. Library Book Borrowing System");
+        console.log("============================================");
+        console.log("");
+
+
+        let membershipStatus = "active";
+        let membership = "premium";
+        let noOfAllowedBooks = 0;
+        let overDue = false;
+        let bookAvailable = true;
+        let noOfBorrowedBooks = 5;
+
+
+        if (membership === "basic") {
+            noOfAllowedBooks = 2;
+        }
+        else if (membership === "premium") {
+            noOfAllowedBooks = 5;
+        }
+        else if (membership === "gold") {
+            noOfAllowedBooks = 10;
+        }
+        else {
+            console.log("invalid member")
+        }
+
+
+        if (membershipStatus === "active") {
+            if (!overDue) {
+                if (bookAvailable) {
+                    console.log("Membership Status      : " + membershipStatus);
+                    console.log("Membership             : " + membership);
+                    console.log("No of allowed books    : " + noOfAllowedBooks);
+                    console.log("No of borrowed books   : " + noOfBorrowedBooks);
+
+                    if (noOfBorrowedBooks < noOfAllowedBooks) {
+                        console.log("This book can be issued");
+                    }
+                    else {
+                        console.log("This book cannot be issued since the limit is reached.");
+                    }
+
+                }
+                else {
+                    console.log("The requested Book is not available");
+                }
+            }
+            else {
+                console.log("Overdue books should be setteled.");
+            }
+        }
+        else {
+            console.log("Membership card should be reactivated.");
+        }
+    </script>
+</body>
+
+</html>

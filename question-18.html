@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18. Digital Wallet Security System</title>
+</head>
+
+<body>
+
+    <script>
+
+        console.log("18. Digital Wallet Security System");
+        console.log("============================================");
+        console.log("");
+
+        let walletActive = true;
+        let isPinCorrect = false;
+        let pinAttemptCount = 1;
+        let transactionAmount = 150000;
+        let dailyTransactionLimit = 50000;
+        let balance = 120000;
+        let otpCorrect = true;
+
+        if (walletActive) {
+
+            if (isPinCorrect) {
+
+                if (transactionAmount <= 0) {
+                    console.log("Invalid transaction amount.");
+                }
+                else if (transactionAmount > 50000 && !otpCorrect) {
+                    console.log("OTP is wrong.");
+                }
+                else if (balance >= transactionAmount) {
+
+                    if (dailyTransactionLimit >= transactionAmount) {
+                        console.log("The transaction is successful.");
+                    }
+                    else {
+                        console.log("The transaction amount must not exceed the daily transaction limit.");
+                    }
+
+                }
+                else {
+                    console.log("The balance is insufficient.");
+                }
+
+            }
+            else {
+
+                pinAttemptCount += 1;
+
+                if (pinAttemptCount >= 3) {
+                    walletActive = false;
+                    console.log("Wallet is temporarily blocked.");
+                }
+                else {
+                    console.log("Incorrect PIN. Remaining attempts: " + (3 - pinAttemptCount));
+                }
+
+            }
+
+        }
+        else {
+            console.log("The wallet is inactive.");
+        }
+
+
+    </script>
+</body>
+
+</html>

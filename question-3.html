@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Car Parking Management</title>
+</head>
+
+<body>
+    <script>
+        // 3. Car Parking Management
+
+        console.log("3. Car Parking Management");
+        console.log("============================================");
+        console.log("");
+
+        let parkingAreaFull = false;
+        let parkingTicketAvailable = false;
+        let parkingHour = 4;
+        let parkingFee = 0;
+        let totalParkingFee = 0;
+        let fine = "";
+
+
+        if (parkingAreaFull) {
+            console.log("Parking Area Is full. No available space for your vehicle.")
+        }
+        else {
+            if (parkingHour <= 1) {
+                parkingFee = 100;
+            }
+            else if (parkingHour <= 3) {
+                parkingFee = 100 + (parkingHour - 1) * 50;
+
+            }
+            else {
+                parkingFee = 100 + 100 + (parkingHour - 3) * 30;
+            }
+
+            if (!parkingTicketAvailable) {
+                totalParkingFee = parkingFee + 1000;
+                fine = "Fine for Parking Ticket lost :  " + totalParkingFee;
+            }
+            else {
+                totalParkingFee = parkingFee;
+                fine = "No Fine ";
+
+            }
+            console.log(fine);
+            console.log("Total Parking Hours    : " + parkingHour + " hr(s)");
+            console.log("Parking Fee            : Rs. " + parkingFee);
+            console.log("----------------------------------------------");
+            console.log("Total Parking Fee      : Rs. " + totalParkingFee);
+        }
+    </script>
+</body>
+
+</html>

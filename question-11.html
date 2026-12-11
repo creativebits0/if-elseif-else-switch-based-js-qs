@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11. Job Recruitment System</title>
+</head>
+
+<body>
+
+    <script>
+        // 11. Job Recruitment System
+
+        console.log("11. Job Recruitment System");
+        console.log("============================================");
+        console.log("");
+
+        let candidateAge = 25;
+        let isDegreeCompleted = true;
+        let yearsOfExperience = 1;
+        let technicalScore = 75;
+        let communicationScore = 89;
+        let isInterviewCompleted = true;
+        let hrApproved = true;
+
+        console.log("Candidate age : " + candidateAge + " years");
+        console.log("Years of Experience  :  " + yearsOfExperience);
+        console.log("Technical score  :  " + technicalScore);
+        console.log("Communication score  :  " + communicationScore);
+
+
+        if (candidateAge > 20 && candidateAge < 36) {
+            if (isDegreeCompleted) {
+                console.log("Degree state  :  Completed");
+
+                if (yearsOfExperience >= 2) {
+
+                    if (technicalScore >= 70) {
+
+                        if (communicationScore >= 60) {
+
+                            if (isInterviewCompleted) {
+
+                                console.log("Interview  :  Completed");
+
+                                if (hrApproved) {
+                                    console.log("HR approval  :  Approved");
+                                    console.log("The candidate is selected ");
+                                }
+                                else {
+                                    console.log("HR approval  : Not Approved");
+                                    console.log(" HR approval is required.");
+                                }
+                            }
+                            else {
+                                console.log("Interview  : Not Completed");
+                                console.log("The candidate must complete the interview.");
+                            }
+                        }
+                        else {
+                            console.log("The communication score must be at least 60.");
+                        }
+                    }
+                    else {
+                        console.log("The technical test score must be at least 70.");
+                    }
+                }
+                else {
+                    console.log(" The candidate must have at least 2 years of experience.");
+                }
+            }
+            else {
+                console.log("Degree state  : not Completed");
+
+                console.log("The candidate must complete the degree");
+            }
+        }
+        else {
+            console.log("The candidate must be between 21 and 35 years old");
+        }
+
+
+
+    </script>
+</body>
+
+</html>

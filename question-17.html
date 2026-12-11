@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17. Airport Baggage Check-in System</title>
+</head>
+
+<body>
+
+    <script>
+        // 17. Airport Baggage Check-in System
+        console.log("17. Airport Baggage Check-in System");
+        console.log("============================================");
+        console.log("");
+
+        let haveValidTicket = true;
+        let passportVerified = true;
+        let checkinDeadline = false;
+        let containProhibitedItem = false;
+        let baggageType = "international";
+        let baggageWeight = 32;
+        let baggageLimit = 0;
+        let baggageCharge = 0;
+
+        
+        switch (baggageType) {
+            case "domestic":
+                baggageLimit = 20;
+                break;
+            case "international":
+                baggageLimit = 30;
+                break;
+            default:
+                baggageLimit = 0;
+                break;
+
+        }
+
+        if (baggageLimit > 0) {
+            if (haveValidTicket) {
+                console.log("The passenger has a valid ticket.");
+
+                if (passportVerified) {
+                    console.log("Passport verification is completed.");
+
+                    if (!checkinDeadline) {
+                        if (!containProhibitedItem) {
+                            if (baggageWeight <= 0) {
+                                console.log("Invalid baggage weight.");
+                            }
+                            else {
+                                if (baggageWeight > baggageLimit) {
+                                    baggageCharge = (baggageWeight - baggageLimit) * 1000;
+                                }
+                                else {
+                                    baggageCharge = 0;
+                                }
+
+                                console.log("Baggage Type         :    " + baggageType);
+                                console.log("Total Baggage weight :    " + baggageWeight + " kg");
+                                console.log("Total Baggage Limit  :    " + baggageLimit + " kg");
+                                console.log("Total Baggage Charge : Rs." + baggageCharge);
+                            }
+                        }
+                        else {
+                            console.log("Rejected :  Baggage containing prohibited items.")
+                        }
+                    }
+                    else {
+                        console.log("Check-in deadline is over");
+                    }
+                }
+                else {
+                    console.log("Passport verification must be complete.");
+                }
+
+            }
+            else {
+                console.log(" The passenger must have a valid ticket.");
+            }
+
+        }
+        else {
+            console.log("Invalid baggage type");
+        }
+    </script>
+</body>
+
+</html>

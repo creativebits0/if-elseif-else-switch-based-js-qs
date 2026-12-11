@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6. Vehicle Service Center</title>
+</head>
+
+<body>
+
+    <script>
+        // 6. Vehicle Service Center
+
+        console.log("6. Vehicle Service Center");
+        console.log("============================================");
+        console.log("");
+
+
+        let vehicleType = "Car";
+        let serviceCharge = 0;
+        let engineProblem = true;
+        let engineCharge = 0;
+        let sparePartsChange = true;
+        let sparePartsCharge = 0;
+        let totalServiceCost = 0;
+        let warrantyValid = false;
+
+        switch (vehicleType) {
+            case "Car":
+                serviceCharge = 5000;
+                break;
+            case "Bike":
+                serviceCharge = 2000;
+                break;
+            case "Van":
+                serviceCharge = 7000;
+                break;
+            default:
+                console.log("Invalid vehicle type");
+                break;
+        }
+
+        if (serviceCharge > 0) {
+
+            if (engineProblem) {
+                engineCharge = 3000;
+                console.log("Engine Charge           : Rs." + engineCharge);
+            }
+            else {
+                engineCharge = 0;
+            }
+
+            if (sparePartsChange) {
+                sparePartsCharge = 2000;
+                console.log("Spareparts Charge       : Rs." + sparePartsCharge);
+            }
+            else {
+                sparePartsCharge = 0;
+            }
+
+            if (!warrantyValid) {
+                totalServiceCost = serviceCharge + engineCharge + sparePartsCharge;
+            }
+            else {
+                // Warranty covers engine repair charge.
+                totalServiceCost = serviceCharge + sparePartsCharge;
+                console.log("Your Repair is covered by a valid warranty.");
+            }
+
+            console.log("Service Charge for " + vehicleType + "  : " + serviceCharge);
+            console.log("Total Service Cost      : Rs. " + totalServiceCost);
+        }
+
+    </script>
+</body>
+
+</html>

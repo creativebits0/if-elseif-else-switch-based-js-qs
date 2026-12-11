@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. Railway Ticket Reservation</title>
+</head>
+
+<body>
+    <script>
+        //1. Railway Ticket Reservation
+        console.log("1. Railway Ticket Reservation");
+        console.log("============================================");
+        console.log("");
+
+        let passengerAge = 24;
+        let travelFee = 0;
+        let ticketAmount = 300;
+        let travelDate = true;
+        let seatAvailable = true;
+
+        if (travelDate) {
+            if (seatAvailable) {
+                if (passengerAge < 5) {
+                    travelFee = 0;
+                }
+                else if (passengerAge < 12) {
+                    travelFee = 0.5;
+                }
+                else {
+                    travelFee = 1;
+                }
+                ticketAmount = ticketAmount * travelFee;
+                console.log(" passenger Age : " + passengerAge);
+                console.log(" Ticket Amount : " + ticketAmount);
+                console.log("Status : Seats are available on the selected train on the selected Date.");
+            }
+            else {
+                console.log("Status : Seats are not available on the selected train.")
+            }
+        }
+
+        else {
+            console.log("Status : Travel date is invalid");
+        }
+
+
+    </script>
+</body>
+
+</html>

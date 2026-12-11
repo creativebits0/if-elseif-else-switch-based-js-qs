@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5. Restaurant Table Reservation</title>
+</head>
+
+<body>
+
+    <script>
+        // 5. Restaurant Table Reservation
+
+        console.log("5. Restaurant Table Reservation");
+        console.log("============================================");
+        console.log("");
+
+        let guest = 16;
+        let selectedTable = "";
+        let workingHour = true;
+        let smallTableAvailable = true;
+        let mediumTableAvailable = true;
+        let largeTableAvailable = true;
+        let groupTableAvailable = true;
+
+        console.log("No of guests     :  " + guest);
+
+        if (guest > 0 && workingHour == true) {
+            if (guest >= 1 && guest <= 2) {
+                selectedTable = "Small Table";
+                if (smallTableAvailable) {
+                    console.log("Your reservation for a " + selectedTable + " for " + guest + " guests is reserved.")
+                }
+                else {
+                    console.log("Sorry, your reservation for a " + selectedTable + " for " + guest + " guests is not available.")
+                }
+            }
+            else if (guest <= 5) {
+                selectedTable = "Medium Table";
+                if (mediumTableAvailable) {
+                    console.log("Your reservation for a " + selectedTable + " for " + guest + " guests is reserved.")
+                }
+                else {
+                    console.log("Sorry, your reservation for a " + selectedTable + " for " + guest + " guests is not available.")
+                }
+            }
+            else if (guest <= 10) {
+                selectedTable = "Large Table";
+                if (largeTableAvailable) {
+                    console.log("Your reservation for a " + selectedTable + " for " + guest + " guests is reserved.")
+                }
+                else {
+                    console.log("Sorry, your reservation for a " + selectedTable + " for " + guest + " guests is not available.")
+                }
+            }
+            else {
+                selectedTable = "Group Reservation";
+                if (groupTableAvailable) {
+                    console.log("Your reservation for a " + selectedTable + " for " + guest + " guests is reserved.")
+                }
+                else {
+                    console.log("Sorry, your reservation for a " + selectedTable + " for " + guest + " guests is not available.")
+                }
+
+            }
+        }
+        else {
+            console.log("guest number is invalid and reservation should be in the working hour")
+        }
+    </script>
+</body>
+
+</html>

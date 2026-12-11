@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14. Agricultural Crop Selling System</title>
+</head>
+
+<body>
+
+    <script>
+        // 14. Agricultural Crop Selling System
+
+        console.log("14. Agricultural Crop Selling System");
+        console.log("============================================");
+        console.log("");
+
+        let cropType = "rice";
+        let sellingPrice = 0;
+        let availableQty = 100;
+        let requiredQty = 50;
+        let cropPrice = 0;
+        let cropQuality = "Grade A";
+        let moistureLevel = true; 
+        let marketDemand = "high"; // high, low
+        let qualityPrice = 0;
+        let moisturePrice = 0;
+        let marketPrice = 0;
+
+        switch (cropType) {
+            case "rice":
+                sellingPrice = 200;
+                break;
+
+            case "corn":
+                sellingPrice = 150;
+                break;
+
+            case "vegetables":
+                sellingPrice = 100;
+                break;
+
+            default:
+                sellingPrice = 0;
+                break;
+        }
+
+        if (sellingPrice > 0) {
+
+            if (requiredQty > 0) {
+
+                if (availableQty >= requiredQty) {
+
+                    cropPrice = sellingPrice * requiredQty;
+
+                    // Crop quality
+                    if (cropQuality === "Grade A") {
+                        qualityPrice = cropPrice * 0.20;
+                        cropPrice = cropPrice + qualityPrice;
+                    }
+                    else if (cropQuality === "Grade B") {
+                        qualityPrice = 0;
+                    }
+                    else if (cropQuality === "Grade C") {
+                        qualityPrice = cropPrice * 0.20;
+                        cropPrice = cropPrice - qualityPrice;
+                    }
+                    else {
+                        console.log("Crop quality is invalid.");
+                        cropPrice = -1;
+                    }
+
+                    if (cropPrice >= 0) {
+
+                        // Moisture deduction
+                        if (moistureLevel) {
+                            moisturePrice = cropPrice * 0.05;
+                            cropPrice = cropPrice - moisturePrice;
+                        }
+                        else {
+                            moisturePrice = 0;
+                        }
+
+                        // Market demand
+                        if (marketDemand === "low") {
+                            marketPrice = cropPrice * 0.10;
+                            cropPrice = cropPrice - marketPrice;
+                        }
+                        else if (marketDemand === "high") {
+                            marketPrice = 0;
+                        }
+                        else {
+                            console.log("Invalid market demand.");
+                            cropPrice = -1;
+                        }
+
+                        if (cropPrice >= 0) {
+                            console.log("Crop Type               : " + cropType);
+                            console.log("Required Quantity       : " + requiredQty + " kg");
+                            console.log("Base Price              : Rs." + (sellingPrice * requiredQty).toFixed(2));
+                            console.log("Quality Added/Deducted  : Rs." + qualityPrice.toFixed(2));
+                            console.log("Moisture Deduction      : Rs." + moisturePrice.toFixed(2));
+                            console.log("Market Demand Deduction : Rs." + marketPrice.toFixed(2));
+                            console.log("Final Amount Payable    : Rs." + cropPrice.toFixed(2));
+                        }
+                    }
+
+                }
+                else {
+                    console.log("Required quantity is not available.");
+                }
+
+            }
+            else {
+                console.log("Invalid required quantity.");
+            }
+        }
+        else {
+            console.log("Invalid crop type.");
+        }
+
+
+    </script>
+</body>
+
+</html>

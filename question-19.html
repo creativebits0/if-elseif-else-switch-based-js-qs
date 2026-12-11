@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19. Construction Project Material Management</title>
+</head>
+
+<body>
+
+    <script>
+        // 19. Construction Project Material Management
+
+        console.log("19. Construction Project Material Management");
+        console.log("============================================");
+        console.log("");
+
+
+        let materialType = "cement";
+        let requiredQty = 50;
+        let availableQty = 0;
+        let unitPrice = 0;
+        let supplierVerified = true;
+        let qualityCertificateApproved = true;
+        let deliveryVehicleAvailable = true;
+        let urgentDelivery = true;
+        let urgentDeliveryCharge = 0;
+        let projectManagerApproved = true;
+        let totalCost = 0;
+        let finalCost = 0;
+
+
+        switch (materialType) {
+            case "cement":
+                unitPrice = 1500;
+                availableQty = 100;
+                break;
+            case "steel":
+                unitPrice = 2500;
+                availableQty = 200;
+                break;
+            case "bricks":
+                unitPrice = 1000;
+                availableQty = 500;
+                break;
+            default:
+                unitPrice = 0;
+                availableQty = 0;
+                break;
+        }
+
+        if (materialType === "cement" || materialType === "steel" || materialType === "bricks") {
+
+            if (requiredQty <= 0) {
+                console.log("Invalid required quantity.");
+            }
+            else if (availableQty >= requiredQty) {
+
+                if (supplierVerified) {
+                    if (qualityCertificateApproved) {
+                        if (deliveryVehicleAvailable) {
+                            totalCost = unitPrice * requiredQty;
+                            if (urgentDelivery) {
+                                urgentDeliveryCharge = totalCost * 0.15;
+                            }
+                            else {
+                                urgentDeliveryCharge = 0;
+                            }
+                            // project manager approval
+
+                            if (projectManagerApproved) {
+                                finalCost = totalCost + urgentDeliveryCharge;
+
+                                console.log("Order approved");
+
+                                console.log("Total Cost             : Rs." + totalCost.toFixed(2));
+                                console.log("Urgent deliver Charge  : Rs." + urgentDeliveryCharge.toFixed(2));
+                                console.log("Final Cost             : Rs." + finalCost.toFixed(2));
+                            }
+                            else {
+                                console.log("The project manager must approve the order.");
+                            }
+                        }
+                        else {
+                            console.log("A delivery vehicle must be available.");
+                        }
+                    }
+                    else {
+                        console.log("The quality certificate must be approved.")
+                    }
+                }
+                else {
+                    console.log("Supplier must be verified");
+                }
+            }
+            else {
+                console.log("The required quantity is not available.")
+            }
+        }
+        else {
+            console.log("Material type is invalid");
+        }
+    </script>
+</body>
+
+</html>
